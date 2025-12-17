@@ -1,0 +1,139 @@
+---
+title: Integrating with Range
+description: Learn how to connect your external financial accounts and tools to Range for a unified view of your wealth.
+---
+
+## Overview
+
+Range simplifies wealth management by aggregating data from your bank accounts, investment portfolios, and other financial tools into one secure dashboard. You link accounts through secure third-party services like Plaid, and Range handles the rest. This guide covers linking accounts, supported integrations, secure syncing, and managing connections.
+
+## Supported Integrations
+
+Range partners with leading financial providers for seamless connectivity. Choose from banks, brokerages, and crypto exchanges.
+
+<Columns cols={3}>
+  <Card title="Banks & Credit Cards" icon="banknote" href="/docs/banks">
+    Connect Chase, Wells Fargo, American Express, and 12,000+ institutions via Plaid.
+  </Card>
+  <Card title="Brokerages" icon="trending-up" href="/docs/brokerages">
+    Link Vanguard, Fidelity, Schwab, and Robinhood for real-time portfolio data.
+  </Card>
+  <Card title="Crypto & Alternatives" icon="activity" href="/docs/crypto">
+    Sync Coinbase, Binance.US, and real estate platforms like Fundrise.
+  </Card>
+</Columns>
+
+## Link Your Accounts
+
+Follow these steps to connect your first account. The process takes under 2 minutes.
+
+<Steps>
+  <Step title="Navigate to Integrations" icon="settings">
+    Log in to your Range dashboard. Click **Integrations** in the sidebar.
+  </Step>
+  <Step title="Select Provider" icon="search">
+    Choose **Add Account** and search for your bank or brokerage.
+  </Step>
+  <Step title="Authenticate Securely" icon="shield">
+    Enter your credentials on the provider's site (Range never sees them). Grant read-only access.
+  </Step>
+  <Step title="Verify Sync" icon="check-circle">
+    Return to Range. Confirm the connection and view your first data sync.
+  </Step>
+</Steps>
+
+## Provider-Specific Instructions
+
+Instructions vary by account type. Select your provider category below.
+
+<Tabs>
+  <Tab title="Bank Accounts" icon="banknote">
+    Use Plaid for instant linking. Range fetches balances, transactions, and categories automatically.
+
+    <Callout kind="tip">
+      Enable transaction categorization in Range settings for AI-powered insights.
+    </Callout>
+  </Tab>
+  <Tab title="Investment Accounts" icon="trending-up">
+    Brokerages require OAuth. Range pulls holdings, performance, and dividends daily.
+  </Tab>
+  <Tab title="Custom API Tools" icon="code">
+    For unsupported tools, use Range's API with your `{CLIENT_ID}` and `{CLIENT_SECRET}`.
+  </Tab>
+</Tabs>
+
+## API Integration for Custom Tools
+
+Advanced users integrate custom tools via Range's REST API. Generate API keys in your dashboard under **Developer > API Keys**.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.rangewealth.com/v1/integrations/link', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_ACCESS_TOKEN',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      provider: 'custom',
+      accountId: 'acc_1234567890'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_ACCESS_TOKEN',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'provider': 'custom',
+      'accountId': 'acc_1234567890'
+  }
+  response = requests.post('https://api.rangewealth.com/v1/integrations/link', json=data, headers=headers)
+  print(response.json())
+  ```
+</CodeGroup>
+
+<ParamField path="provider" param-type="string" required="true">
+  The integration provider slug, e.g., `plaid`, `custom`.
+</ParamField>
+
+<ParamField path="accountId" param-type="string" required="true">
+  Unique account identifier from the provider.
+</ParamField>
+
+## Secure Data Syncing
+
+Range uses bank-grade encryption and tokenization. Data syncs automatically every 24 hours, or trigger manually.
+
+```mermaid
+sequenceDiagram
+    You->>Range: Link Account
+    Range->>Plaid: Secure Token Exchange
+    Plaid->>Bank: Fetch Data
+    Bank->>Plaid: Balances/Transactions
+    Plaid->>Range: Encrypted Data
+    Range->>You: Unified Dashboard
+```
+
+<Callout kind="info">
+  All connections use OAuth 2.0 or Plaid Link. Revoke access anytime without affecting your provider account.
+</Callout>
+
+## Manage Connections
+
+<ExpandableGroup>
+  <Expandable title="Update or Refresh a Connection" default-open="true">
+    Go to **Integrations > Connected Accounts**. Click **Refresh** for on-demand sync or **Reconnect** if credentials change.
+  </Expandable>
+  <Expandable title="Remove a Connection">
+    Select **Remove** next to any account. Data history remains in Range for your records.
+  </Expandable>
+  <Expandable title="Troubleshoot Issues">
+    Common fixes: Clear browser cache, verify MFA on provider side, or contact support@rangewealth.com.
+  </Expandable>
+</ExpandableGroup>

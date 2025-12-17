@@ -1,0 +1,146 @@
+---
+title: Changelog
+description: A record of updates, new features, and improvements to the Range platform.
+---
+
+## Overview
+
+Range releases updates regularly to enhance your wealth management experience. You receive notifications in the dashboard when new versions deploy. Check this changelog for details on features, improvements, and fixes.
+
+<Columns cols={3}>
+  <Card title="Latest" icon="zap" href="#v1-3-0">
+    v1.3.0 - AI Tax Optimizer
+  </Card>
+  <Card title="Previous" icon="clock" href="#v1-2-0">
+    v1.2.0 - Retirement Planner
+  </Card>
+  <Card title="All History" icon="book-open" href="#history">
+    Full version history
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Enable beta features in your account settings to access upcoming updates early.
+</Callout>
+
+## Recent Updates
+
+<Update label="2024-10-25" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- **AI Tax Optimizer**: Automatically suggests tax-loss harvesting opportunities based on your portfolio.
+- **Custom Alerts**: Set notifications for portfolio thresholds, like `<5%` drawdown or `>10%` gains.
+
+## Improvements
+
+- Enhanced dashboard performance with real-time data syncing.
+- Improved mobile app compatibility for estate planning tools.
+
+## Bug Fixes
+
+- Fixed sync issues with external brokerage accounts.
+- Resolved calculation errors in projected retirement scenarios.
+
+</Update>
+
+<Update label="2024-09-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- **Retirement Planner**: Interactive tool simulates scenarios with adjustable variables like contribution rates and withdrawal strategies.
+- **Estate Planning Wizard**: Step-by-step guide to create trusts and beneficiary designations.
+
+## Bug Fixes
+
+- Corrected API rate limiting errors during peak hours.
+- Fixed display glitches in portfolio allocation charts on high-DPI screens.
+
+## Improvements
+
+- Added support for more 401(k) providers in account linking.
+
+</Update>
+
+<Update label="2024-08-05" description="v1.1.0" tags={["feature", "security"]}>
+
+## New Features
+
+- **Expert Advisory Chat**: Direct messaging with Certified Financial Planners (CFPs).
+- **Portfolio Stress Tester**: Models performance under market downturns.
+
+## Security
+
+- Implemented multi-factor authentication (MFA) for all logins.
+- Encrypted all sensitive data at rest and in transit.
+
+## Bug Fixes
+
+- Patched vulnerability in third-party OAuth flows.
+
+</Update>
+
+## Version History Overview
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.3.0  | 2024-10-25 | AI Tax Optimizer, Alerts    |
+| v1.2.0  | 2024-09-15 | Retirement Planner, Estate  |
+| v1.1.0  | 2024-08-05 | Advisory Chat, Stress Tester|
+| v1.0.0  | 2024-07-01 | Initial dashboard release   |
+
+## How to Update Integrations
+
+If you use the Range API, update your client code to the latest SDK.
+
+<Steps>
+  <Step title="Update SDK" icon="download">
+    Install the newest version.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install @range/sdk@latest
+```
+```bash
+yarn add @range/sdk@latest
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Verify Auth" icon="shield">
+    Regenerate your `{API_KEY}` if needed.
+
+    ```javascript
+    const range = new RangeSDK({ apiKey: `YOUR_API_KEY` });
+    ```
+  </Step>
+  <Step title="Test Endpoint" icon="check-circle">
+    Call the portfolios endpoint.
+
+    <Request tabs="JavaScript,cURL">
+```javascript
+const portfolios = await range.portfolios.list();
+```
+```bash
+curl https://api.range.com/v1/portfolios \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+    </Request>
+  </Step>
+</Steps>
+
+## Upcoming Updates
+
+<Tabs>
+  <Tab title="Q4 2024" icon="calendar">
+    - Crypto portfolio integration
+    - Advanced ESG scoring
+  </Tab>
+  <Tab title="Q1 2025" icon="rocket">
+    - Automated rebalancing engine
+    - International tax optimization
+  </Tab>
+</Tabs>
+
+<Expandable title="How to Provide Feedback" default-open="false">
+Share suggestions via the in-app feedback form or email support@range.com. Your input shapes future releases.
+</Expandable>

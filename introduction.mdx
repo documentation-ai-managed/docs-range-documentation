@@ -1,0 +1,104 @@
+---
+title: Introduction to Range
+description: An overview of Range, the AI-powered wealth management platform designed to simplify financial planning for high earners with comprehensive tools and expert guidance.
+---
+
+## What is Range?
+
+Range is an all-in-one wealth management platform that leverages AI to streamline financial planning for high earners. You access a unified dashboard for investment tracking, retirement strategies, estate planning, and more. Backed by Certified Financial Planners (CFPs), Range combines intelligent automation with personalized expert advice to help you maximize your wealth.
+
+<Callout kind="info">
+Range serves high earners with assets `{> $500K}` by providing tools that save you time and reduce complexity in financial management.
+</Callout>
+
+## Key Benefits
+
+Range delivers clear advantages through its integrated approach.
+
+<Columns cols={3}>
+  <Card title="AI-Powered Insights" icon="zap" href="/docs/dashboard">
+    Get real-time portfolio analysis and predictive forecasts without manual calculations.
+  </Card>
+  <Card title="Expert Guidance" icon="users" href="/docs/advisors">
+    Connect with CFPs for tailored advice on complex decisions like tax optimization.
+  </Card>
+  <Card title="Unified Dashboard" icon="layout" href="/docs/features">
+    Monitor all assets, goals, and plans in one secure interface.
+  </Card>
+</Columns>
+
+## How AI and Certified Planners Work Together
+
+Range's strength lies in the synergy between AI automation and human expertise. AI handles routine analysis, while CFPs provide strategic oversight.
+
+<Steps>
+  <Step title="AI Analysis" icon="cpu">
+    Upload your financial data. AI scans portfolios and generates initial recommendations.
+  </Step>
+  <Step title="Planner Review" icon="shield">
+    A CFP reviews AI insights and customizes plans based on your unique situation.
+  </Step>
+  <Step title="Implementation" icon="check-circle">
+    Execute strategies via the dashboard with automated tracking and alerts.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Your Data] --> B[AI Analysis]
+    B --> C[CFP Review]
+    C --> D[Custom Plan]
+    D --> E[Dashboard Execution]
+    E --> F[Ongoing Monitoring]
+```
+
+## Services Offered
+
+Explore Range's core services through platform-specific views.
+
+<Tabs>
+  <Tab title="Investments" icon="trending-up">
+    Optimize your portfolio with AI-driven asset allocation.
+    
+    <CodeGroup tabs="API,Dashboard">
+    ```javascript
+    // Fetch portfolio recommendations
+    const response = await fetch('https://api.range.com/v1/portfolio/recommend', {
+      headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+    });
+    const recs = await response.json();
+    console.log(recs.allocations);
+    ```
+    ```json
+    {
+      "current_value": 1250000,
+      "recommended": {
+        "stocks": 60,
+        "bonds": 30,
+        "crypto": 10
+      }
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Retirement" icon="calendar">
+    Build retirement plans with tax-efficient strategies.
+    
+    <ParamField path="user_id" param-type="string" required="true">
+      Your unique Range account identifier.
+    </ParamField>
+  </Tab>
+  <Tab title="Estate Planning" icon="file-text">
+    Secure your legacy with wills, trusts, and beneficiary tools.
+  </Tab>
+</Tabs>
+
+<Expandable title="Frequently Asked Questions" default-open="false">
+### Is my data secure?
+Yes, Range uses enterprise-grade encryption and complies with `{SOC 2}` standards.
+
+### How do I get started?
+Sign up at range.com, verify your identity, and connect your accounts in minutes.
+</Expandable>
+
+Ready to simplify your wealth management? Start with the <Card title="Quick Start Guide" icon="rocket" href="/docs/quickstart" horizontal cta="Get Started">Follow simple steps to set up your dashboard.</Card>

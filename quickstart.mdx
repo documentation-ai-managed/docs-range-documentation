@@ -1,0 +1,110 @@
+---
+title: Getting Started with Range
+description: Step-by-step instructions to sign up, set up your account, and begin using the Range dashboard for your wealth management needs.
+---
+
+## Quickstart Overview
+
+Range provides a unified platform for managing your investments, retirement, and estate planning. Follow these steps to create your account, verify your identity, log in for the first time, explore the dashboard, and complete your financial profile. You complete setup in under 10 minutes and gain immediate access to AI-powered insights and CFP advice.
+
+<Callout kind="tip">
+  Prepare your government ID and bank statements for faster verification.
+</Callout>
+
+## Create and Verify Your Account
+
+Sign up using your email and create a secure password. Range sends a verification email immediately.
+
+<Steps>
+  <Step title="Visit Range" icon="globe">
+    Go to `https://app.rangewealth.com/signup` in your browser.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your full name, email address, and phone number. Choose a strong password with at least 12 characters.
+  </Step>
+  <Step title="Submit and Verify" icon="mail">
+    Check your inbox for the verification link from `no-reply@rangewealth.com`. Click it to activate your account.
+  </Step>
+</Steps>
+
+## First-Time Login and Onboarding
+
+After verification, log in to complete initial setup. The dashboard guides you through personalization.
+
+<Steps>
+  <Step title="Log In" icon="log-in">
+    Return to `https://app.rangewealth.com/login`. Enter your credentials.
+  </Step>
+  <Step title="Set Preferences" icon="settings">
+    Select your time zone, currency (e.g., USD), and risk tolerance level.
+  </Step>
+  <Step title="Enable 2FA" icon="shield">
+    Activate two-factor authentication using an authenticator app like Google Authenticator.
+  </Step>
+</Steps>
+
+## Explore the Dashboard
+
+The Range dashboard centralizes your wealth data. Key sections include Investments, Retirement Planner, and Estate Tools.
+
+<Columns cols={3}>
+  <Card title="Investments" icon="trending-up" href="/docs/investments">
+    Track portfolio performance with real-time AI analysis.
+  </Card>
+  <Card title="Retirement" icon="calendar" href="/docs/retirement">
+    Simulate scenarios and optimize contributions.
+  </Card>
+  <Card title="Estate Planning" icon="file-text" href="/docs/estate">
+    Review trusts, wills, and beneficiary updates.
+  </Card>
+</Columns>
+
+## Complete Your Financial Profile
+
+Build your profile by entering assets, liabilities, and goals. Use the guided wizard for accuracy.
+
+<Tabs>
+  <Tab title="Assets" icon="package">
+    List bank accounts, stocks, and real estate.
+
+    1. Click `Profile > Assets`.
+    2. Add holdings: e.g., `Vanguard S&P 500 ETF (VOO)` with 100 shares at `$450/share`.
+    3. Link external accounts via Plaid for auto-sync.
+  </Tab>
+  <Tab title="Liabilities" icon="credit-card">
+    Enter debts like mortgages or loans.
+
+    1. Navigate to `Profile > Liabilities`.
+    2. Input details: e.g., `Home Mortgage` at `$300,000` balance, `4.5%` rate.
+  </Tab>
+  <Tab title="Goals" icon="target">
+    Define objectives such as retirement at age 65.
+
+    ```javascript
+    // Example goal structure (viewable in Profile API)
+    {
+      "goalId": "retirement-001",
+      "targetAmount": 2500000,
+      "targetDate": "2045-12-31",
+      "currentProgress": 0.35
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Email not received?** Check spam folder or resend from login page.
+  - **Login fails?** Reset password via `https://app.rangewealth.com/reset`.
+  - **Profile sync errors?** Ensure third-party permissions are active.
+</Expandable>
+
+```mermaid
+graph TD
+    A[Sign Up] --> B[Verify Email]
+    B --> C[Log In]
+    C --> D[Setup Preferences]
+    D --> E[Complete Profile]
+    E --> F[Dashboard Access]
+```
+
+Your Range account is now ready. Review AI recommendations in the dashboard home and schedule a CFP consultation for personalized advice.

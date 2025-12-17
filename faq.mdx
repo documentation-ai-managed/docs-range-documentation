@@ -1,0 +1,137 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using Range, from account security to service details.
+---
+
+## Account Security and Privacy
+
+Range prioritizes your financial data protection with enterprise-grade security. You benefit from end-to-end encryption, two-factor authentication (2FA), and regular security audits.
+
+<Callout kind="info">
+Enable 2FA immediately after signup to add an extra layer of protection to your account.
+</Callout>
+
+<ExpandableGroup>
+  <Expandable title="How does Range protect my data?" default-open="true">
+    
+    Range uses AES-256 encryption for all data at rest and in transit. Your sensitive information, such as bank details and investment portfolios, never leaves encrypted storage without your explicit consent. We comply with SOC 2 Type II standards and undergo annual penetration testing.
+    
+  </Expandable>
+  
+  <Expandable title="What if I suspect unauthorized access?">
+    
+    Immediately change your password and enable 2FA if not already active. Review your recent activity in the dashboard under `Account > Security`. Contact support via the in-app chat for a full account review.
+    
+  </Expandable>
+</ExpandableGroup>
+
+## Subscription and Pricing
+
+Range offers flexible plans tailored to your wealth management needs. Choose from Basic, Pro, or Enterprise tiers starting at `{99/month}`.
+
+<Columns cols={2}>
+  <Card title="View Plans" icon="credit-card" href="/pricing">
+    Compare features and select the right plan for your goals.
+  </Card>
+  <Card title="Manage Billing" icon="settings" href="/account/billing">
+    Update payment methods or upgrade your subscription anytime.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Basic" icon="star">
+    Ideal for individuals. Includes dashboard access, basic advisory, and retirement planning tools.
+  </Tab>
+  <Tab title="Pro" icon="award">
+    For high earners. Adds personalized CFP consultations and estate planning.
+  </Tab>
+  <Tab title="Enterprise" icon="users">
+    Team features, API access, and dedicated support.
+  </Tab>
+</Tabs>
+
+<Expandable title="How do I cancel my subscription?">
+  
+  Navigate to `Account > Billing > Subscriptions`. Select your plan and click `Cancel`. You retain access until the end of the billing cycle. No questions asked.
+  
+</Expandable>
+
+## Troubleshooting Common Issues
+
+Most issues resolve quickly with these steps. If problems persist, reach out to support.
+
+<Steps>
+  <Step title="Check Connection" icon="wifi">
+    
+    Ensure your internet connection is stable. Clear browser cache and refresh the dashboard.
+    
+    ```bash
+    # In terminal, test connectivity
+    ping api.range.com
+    ```
+    
+  </Step>
+  
+  <Step title="Clear Cache" icon="refresh-cw">
+    
+    Use these browser-specific commands:
+    
+    <CodeGroup tabs="Chrome,Firefox">
+    ````javascript
+    // Chrome DevTools Console
+    localStorage.clear();
+    sessionStorage.clear();
+    location.reload();
+    ````
+    ````javascript
+    // Firefox equivalent
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.reload();
+    ````
+    </CodeGroup>
+    
+  </Step>
+  
+  <Step title="Update App" icon="download-cloud">
+    
+    Download the latest version from the App Store or Google Play. Check release notes for fixes.
+    
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+For login issues, verify your email domain allows app passwords if using 2FA.
+</Callout>
+
+## Contacting Support and Planners
+
+Get help 24/7 through multiple channels. Your assigned Certified Financial Planner (CFP) handles personalized queries.
+
+<Image
+  src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&fit=crop"
+  alt="Support team assisting a client with wealth dashboard"
+  width="800"
+  height="400"
+/>
+
+| Channel | Response Time | Best For |
+|---------|---------------|----------|
+| In-App Chat | `<5 minutes` | Quick questions |
+| Email | `<2 hours` | Detailed reports |
+| Phone | Immediate | Urgent issues |
+| CFP Portal | `<24 hours` | Advisory sessions |
+
+<ExpandableGroup>
+  <Expandable title="How to schedule a CFP call?">
+    
+    Log in to your dashboard, go to `Advisors > Schedule`. Select availability and confirm. You'll receive a calendar invite.
+    
+  </Expandable>
+  
+  <Expandable title="What information do I need for support?">
+    
+    Provide your account email, plan tier, and screenshots of the issue. Reference ticket numbers for follow-ups.
+    
+  </Expandable>
+</ExpandableGroup>

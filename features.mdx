@@ -1,0 +1,139 @@
+---
+title: Exploring Range Features
+description: A detailed guide to the core features of Range, including investment tracking, retirement planning, and estate management tools.
+---
+
+## Overview
+
+Range provides a unified platform for high earners to manage their wealth effectively. You access real-time investment tracking, personalized retirement planning, estate management tools, AI-powered insights, and direct expert advisory services. These features integrate seamlessly into a single dashboard, helping you optimize your financial future.
+
+<Columns cols={3}>
+  <Card title="Investment Tracking" icon="trending-up" href="/docs/investments">
+    Monitor your portfolio performance across stocks, bonds, and ETFs in real time.
+  </Card>
+  <Card title="Retirement Planning" icon="calendar" href="/docs/retirement">
+    Set and track goals with automated projections and adjustments.
+  </Card>
+  <Card title="Estate Planning" icon="shield" href="/docs/estate">
+    Secure your legacy with customizable trusts and beneficiary tools.
+  </Card>
+</Columns>
+
+## Investment Portfolio Management
+
+You gain complete visibility into your investments through Range's dashboard. Connect your brokerage accounts to view diversified portfolios, performance metrics, and risk assessments.
+
+<Steps>
+  <Step title="Connect Accounts" icon="link">
+    Navigate to the `Portfolio` tab and select `Add Brokerage`. Enter your credentials for supported platforms like Vanguard or Fidelity.
+  </Step>
+  <Step title="View Analytics" icon="bar-chart">
+    Review key metrics such as total value, year-to-date returns, and asset allocation.
+  </Step>
+  <Step title="Rebalance Portfolio" icon="settings">
+    Use the AI recommender to adjust allocations automatically or manually.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable notifications for portfolio changes exceeding `5%` deviation from your target allocation.
+</Callout>
+
+## Retirement and Goal Planning
+
+Set specific financial goals like retirement or home purchase. Range projects timelines based on current savings and projected growth.
+
+<Tabs>
+  <Tab title="Retirement" icon="calendar">
+    Input your target retirement age and desired income. Range calculates required contributions.
+    
+    ```javascript
+    // Example goal setup via API
+    const goal = {
+      type: 'retirement',
+      targetAge: 65,
+      annualIncome: 150000,
+      currentSavings: 500000
+    };
+    ```
+  </Tab>
+  <Tab title="Major Purchase" icon="home">
+    Plan for milestones like buying a house. Adjust for inflation and market volatility.
+    
+    ```javascript
+    // Sample API call for goal tracking
+    fetch('/api/goals', {
+      method: 'POST',
+      body: JSON.stringify({
+        type: 'purchase',
+        targetAmount: 800000,
+        timelineYears: 5
+      })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Estate Planning Resources
+
+Range offers templates and tools for wills, trusts, and beneficiary designations. You collaborate with legal experts directly in the platform.
+
+<Expandable title="Advanced Estate Tools" default-open="false">
+
+Use the drag-and-drop builder to structure your estate plan.
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| Trust Builder | Create revocable or irrevocable trusts | Tax optimization |
+| Beneficiary Manager | Assign assets to heirs | Simplified inheritance |
+| Document Vault | Secure storage for legal files | Easy access and updates |
+
+</Expandable>
+
+## AI-Driven Financial Insights
+
+Leverage AI to receive personalized recommendations. The system analyzes your portfolio, spending, and goals to suggest optimizations.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch AI insights
+  const insights = await fetch('/api/insights?userId=YOUR_USER_ID');
+  const data = await insights.json();
+  console.log(data.recommendations);
+  ```
+  ```python
+  # Retrieve insights via Python SDK
+  import range_client
+  client = range_client.RangeAPI(api_key='YOUR_API_KEY')
+  insights = client.get_insights()
+  print(insights['recommendations'])
+  ```
+</CodeGroup>
+
+## Accessing Expert Advisory Services
+
+Connect with Certified Financial Planners (CFPs) for one-on-one guidance. Schedule sessions or request async reviews.
+
+<Steps>
+  <Step title="Browse Experts" icon="users">
+    Filter CFPs by specialty like `retirement` or `tax strategy`.
+  </Step>
+  <Step title="Book Session" icon="calendar">
+    Choose video, phone, or chat. Sessions start at 30 minutes.
+  </Step>
+  <Step title="Review Action Items" icon="check-circle">
+    Post-session, track assigned tasks in your dashboard.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Connect Accounts] --> B[Set Goals]
+    B --> C[AI Insights]
+    C --> D[Expert Review]
+    D --> E[Optimized Portfolio]
+```
+
+<Callout kind="success">
+  All features update in real time, ensuring your dashboard reflects the latest market data.
+</Callout>
